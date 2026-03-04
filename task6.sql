@@ -1,17 +1,13 @@
-CREATE INDEX idx_vacancies_area_spec
-    ON vacancies (area_id, specialization_id);
--- составной индекс (area_id, specialization_id) ускоряет GROUP BY area_id
--- + WHERE specialization_id = X или GROUP BY area_id, specialization_id. требуется
--- для быстрой фильтрации по нужной зоне и специализации
+CREATE INDEX idx_vacancies_area ON vacancies(area_id);
+-- индекс для средней зп по региону в задании 3
 
 CREATE INDEX idx_vacancies_published_at
     ON vacancies (published_at);
--- индекс для быстрого анализа по датам создания вакансий
+-- индекс для быстрого анализа по датам создания вакансий с задания 4
 
-CREATE INDEX idx_resumes_area_created
-    ON resumes (area_id, created_at);
--- индекс для быстрой агрегации региона + дате, чтобы выбирать релевантные вакансии
--- в нужной геозоне
+CREATE INDEX idx_resumes_created_фе
+    ON resumes (created_at);
+-- индекс для задания 4 для быстрого анализа по дате создания резюме
 
 CREATE INDEX idx_responses_vacancy_created
     ON responses (vacancy_id, created_at);
